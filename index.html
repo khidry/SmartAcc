@@ -56,6 +56,8 @@ body{display:flex;flex-direction:column;height:100dvh;max-width:560px;margin:0 a
 .mem{display:none;font-size:12px;background:#0002;padding:1px 8px;border-radius:8px;align-self:flex-start}
 .mem.on{display:inline-block}
 .pad{direction:ltr;display:grid;gap:7px;margin-top:8px}
+.pad-col{display:grid;gap:7px;width:min(100%,458px,calc(51dvh + 28px),max(248px,calc(100dvh - 281px - env(safe-area-inset-top) - env(safe-area-inset-bottom))));margin-inline:auto}
+.pad-col .row{width:100%}
 .row{display:grid;gap:7px}
 .r7{grid-template-columns:repeat(7,1fr)}
 .r5{grid-template-columns:repeat(5,1fr)}
@@ -72,14 +74,12 @@ button.t small{display:block;font-size:11px;font-weight:400;opacity:.9}
 button.rate{background:var(--chip);color:var(--chip-ink);font-size:clamp(15px,2.2dvh,18px);height:clamp(50px,8.2dvh,64px);line-height:1.2}
 button.rate small{display:block;font-size:11px;opacity:.7}
 .pad [hidden]{display:none}
-.pad-round{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;justify-items:center;align-items:center;width:min(100%,458px,calc(51dvh + 28px),max(248px,calc(100dvh - 232px - env(safe-area-inset-top) - env(safe-area-inset-bottom))));margin-inline:auto}
+.pad-round{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;justify-items:center;align-items:center;width:100%}
 .pad-round button.k{width:100%;height:auto;min-width:0;aspect-ratio:1/0.9;display:grid;place-items:center;align-content:center;padding:0;line-height:1;border-radius:13px;background:#353638;color:#fff;font-size:clamp(23px,4.1dvh,34px);box-shadow:inset 0 0 0 1px #ffffff12}
 .pad-round button.o,.pad-round button.e{background:#ff9f0a;color:#fff;font-size:clamp(26px,4.6dvh,38px)}
 .pad-round button.f{background:#626265}
 .pad-round button.f[data-k="BS"]{background:#9c3647;color:#fff}
 .pad-round button.f[data-k="C"]{background:#872c3f}
-body.sci-mode .pad-round button.k{aspect-ratio:auto;height:clamp(34px,5.6dvh,46px)}
-body.sci-mode .pad-round button.o,body.sci-mode .pad-round button.e{height:clamp(34px,5.6dvh,46px)}
 .pad-round button svg{width:1em;height:1em;pointer-events:none}
 .pad-round button.shortcut{font-size:clamp(19px,3.2dvh,24px)}
 .pad-round button.clear-label{font-size:clamp(14px,2.6dvh,20px)}
@@ -123,51 +123,12 @@ body.sci-mode .pad-round button.o,body.sci-mode .pad-round button.e{height:clamp
 .toast{position:fixed;top:calc(env(safe-area-inset-top) + 60px);left:50%;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 16px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 .toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){button.k,.toast{transition:none}.cur .e.caret::after{animation:none}}
-/* scientific pad */
-.pad-sci{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;direction:ltr;width:min(100%,458px);margin:8px auto 0}
-.pad-sci[hidden]{display:none}
-.pad-sci button{border:0;border-radius:13px;background:#353638;color:#fff;font-family:inherit;font-size:clamp(13px,2.1dvh,17px);height:clamp(34px,5.6dvh,46px);touch-action:manipulation;transition:transform .06s,filter .06s;padding:0 2px}
-.pad-sci button:active{transform:scale(.94);filter:brightness(.85)}
-.pad-sci button.on{background:#ff9f0a;color:#18130a}
 /* popup menu */
 .mn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;background:transparent;color:inherit;font-family:inherit;font-size:17px;padding:13px 2px;cursor:pointer}
 .mn .ic{flex:none;width:36px;text-align:center;font-size:15px;opacity:.9;direction:ltr}
 .mn .lb{flex:1;text-align:start}
 .mn .ck{width:22px;color:#0f6b4f;font-weight:800}
 .mn.sep{border-top:1px solid var(--line)}
-/* convert screen (in-flow, keeps the keypad usable) */
-.cvscr{display:none;flex:1 1 auto;min-height:120px;flex-direction:column;overflow-y:auto;color:var(--sheet-ink)}
-.cvscr.on{display:flex}
-.cvscr header{display:flex;align-items:center;justify-content:space-between;padding:10px 4px;color:var(--chip-ink)}
-.cvscr header b{font-size:19px}
-.cvscr header button{background:var(--chip);color:var(--chip-ink);border:0;border-radius:10px;height:36px;min-width:44px;padding:0 12px;font-size:15px;font-family:inherit}
-/* full overlays (notes / convert) */
-.full{position:fixed;inset:0;background:var(--bg);color:var(--sheet-ink);z-index:8;display:none;flex-direction:column;max-width:560px;margin:0 auto;padding:env(safe-area-inset-top) 10px calc(env(safe-area-inset-bottom) + 8px)}
-.full.on{display:flex}
-.full header{display:flex;align-items:center;justify-content:space-between;padding:10px 4px;color:var(--chip-ink)}
-.full header b{font-size:19px}
-.full header button{background:var(--chip);color:var(--chip-ink);border:0;border-radius:10px;height:36px;min-width:44px;padding:0 12px;font-size:15px;font-family:inherit}
-.note-list{flex:1;overflow-y:auto}
-.note-row{display:flex;align-items:center;gap:10px;padding:12px 6px;border-bottom:1px solid var(--line);color:var(--sheet-ink)}
-.note-row .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.note-row .d{font-size:12px;opacity:.6}
-.note-row .del{background:none;border:0;color:#c66;font-size:18px;font-family:inherit}
-.srch{width:100%;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--chip-ink);font-family:inherit;margin-bottom:8px}
-.nedit{flex:1;display:none;flex-direction:column}
-.nedit.on{display:flex}
-.nedit textarea{flex:1;background:transparent;color:var(--sheet-ink);border:0;resize:none;font-size:19px;line-height:1.9;font-family:inherit;outline:none;direction:rtl;padding:8px 4px}
-.empty-state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--chip-ink);opacity:.8}
-.empty-state .gi{font-size:44px}
-/* convert */
-.cv{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;direction:ltr}
-.cv .rowv{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:14px 4px}
-.cv .val{font-size:clamp(30px,6dvh,44px);font-variant-numeric:tabular-nums;overflow-wrap:break-word;text-align:left;flex:1;min-height:1.2em}
-.cv .val.dim{opacity:.45}
-.cv .unit{background:none;border:0;color:var(--sheet-ink);font-size:clamp(17px,3dvh,22px);font-family:inherit;display:flex;align-items:center;gap:4px;direction:rtl}
-.cv .unit::after{content:"⇅";opacity:.5;font-size:.8em}
-.cv .swapline{position:relative;border-top:1px solid var(--line);margin:2px 0}
-.cv .swap{position:absolute;top:-17px;inset-inline-start:10px;background:none;border:0;color:#ff9f0a;font-size:26px;font-family:inherit}
-.cv .rate-note{text-align:center;font-size:12.5px;color:var(--chip-ink);opacity:.75;padding-top:10px;direction:rtl}
 </style>
 </head>
 <body>
@@ -180,50 +141,16 @@ body.sci-mode .pad-round button.o,body.sci-mode .pad-round button.e{height:clamp
   </div>
 </div>
 
-<div class="cvscr" id="convScr">
-  <header><b>تحويل</b><button id="cvClose">تم</button></header>
-  <div class="cv">
-    <div class="rowv"><div class="val" id="cvVal1">0</div><button class="unit" id="cvU1" data-u="SAR"></button></div>
-    <div class="swapline"><button class="swap" id="cvSwap" aria-label="تبديل">⇅</button></div>
-    <div class="rowv"><div class="val dim" id="cvVal2">0</div><button class="unit" id="cvU2" data-u="EUR"></button></div>
-    <div class="rate-note" id="cvNote"></div>
-  </div>
-  <input class="srch" id="cvSearch" type="search" placeholder="اختر العملة" dir="rtl" hidden>
-  <div class="note-list" id="cvList" hidden></div>
-</div>
-
 <div class="pad">
-  <div class="pad-sci" id="sciPad" hidden>
-    <button type="button" data-k="(">(</button>
-    <button type="button" data-k=")">)</button>
-    <button type="button" data-k="MC" data-lb="م.ذ|mc">م.ذ</button>
-    <button type="button" data-k="M+" data-lb="ذ+|m+">ذ+</button>
-    <button type="button" data-k="M-" data-lb="ذ-|m-">ذ-</button>
-    <button type="button" data-k="MR" data-lb="ذ|mr">ذ</button>
-    <button type="button" data-k="2ND" id="k2nd" data-lb="ثانوي|2nd">ثانوي</button>
-    <button type="button" data-k="P2" data-lb="س²|x²">س²</button>
-    <button type="button" data-k="P3" data-lb="س³|x³">س³</button>
-    <button type="button" data-k="POW" data-lb="س^ص|xʸ">س^ص</button>
-    <button type="button" data-k="EXP" data-lb="هـ^س|eˣ" data-lb2="لوه|ln">هـ^س</button>
-    <button type="button" data-k="TENX" data-lb="١٠^س|10ˣ" data-lb2="لو١٠|log">١٠^س</button>
-    <button type="button" data-k="INV" data-lb="١/س|1/x">١/س</button>
-    <button type="button" data-k="SQRT" data-lb="²√س|²√x">²√س</button>
-    <button type="button" data-k="CBRT" data-lb="³√س|³√x">³√س</button>
-    <button type="button" data-k="ROOT" data-lb="ص√س|ʸ√x">ص√س</button>
-    <button type="button" data-k="LN" data-lb="لوه|ln" data-lb2="هـ^س|eˣ">لوه</button>
-    <button type="button" data-k="LOG" data-lb="لو١٠|log" data-lb2="١٠^س|10ˣ">لو١٠</button>
-    <button type="button" data-k="FACT" data-lb="س!|x!">س!</button>
-    <button type="button" data-k="COS" data-lb="جتا|cos" data-lb2="جتا⁻¹|cos⁻¹">جتا</button>
-    <button type="button" data-k="SIN" data-lb="جا|sin" data-lb2="جا⁻¹|sin⁻¹">جا</button>
-    <button type="button" data-k="TAN" data-lb="ظا|tan" data-lb2="ظا⁻¹|tan⁻¹">ظا</button>
-    <button type="button" data-k="ECONST" data-lb="هـ|e">هـ</button>
-    <button type="button" data-k="EE" data-lb="أس|EE">أس</button>
-    <button type="button" data-k="RAND" data-lb="عشوائي|Rand">عشوائي</button>
-    <button type="button" data-k="PI" data-lb="ط|π">ط</button>
-    <button type="button" data-k="TANH" data-lb="ظتا|tanh" data-lb2="ظتا⁻¹|tanh⁻¹">ظتا</button>
-    <button type="button" data-k="COSH" data-lb="قتا|cosh" data-lb2="قتا⁻¹|cosh⁻¹">قتا</button>
-    <button type="button" data-k="SINH" data-lb="قا|sinh" data-lb2="قا⁻¹|sinh⁻¹">قا</button>
-    <button type="button" data-k="DEG" id="kdeg" data-lb="راديان|Rad">راديان</button>
+  <div class="pad-col">
+  <div class="row r7">
+    <button type="button" class="k s" data-k="MC" aria-label="مسح الذاكرة">MC</button>
+    <button type="button" class="k s" data-k="MR" aria-label="استرجاع الذاكرة">MR</button>
+    <button type="button" class="k s" data-k="M-" aria-label="طرح من الذاكرة">M−</button>
+    <button type="button" class="k s" data-k="M+" aria-label="إضافة للذاكرة">M+</button>
+    <button type="button" class="k s" data-k="Ans" aria-label="آخر نتيجة">Ans</button>
+    <button type="button" class="k s" data-k="(" aria-label="قوس مفتوح">(</button>
+    <button type="button" class="k s" data-k=")" aria-label="قوس مغلق">)</button>
   </div>
   <div class="pad-round" id="roundPad">
     <button type="button" class="k side" id="bMenu" aria-label="قائمة الحاسبة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5.5" y="3" width="13" height="18" rx="2.8"/><line x1="8.6" y1="7.1" x2="15.4" y2="7.1" stroke-linecap="round"/><g fill="currentColor" stroke="none"><circle cx="8.9" cy="11" r="1"/><circle cx="12" cy="11" r="1"/><circle cx="15.1" cy="11" r="1"/><circle cx="8.9" cy="14.2" r="1"/><circle cx="12" cy="14.2" r="1"/><circle cx="15.1" cy="14.2" r="1"/><circle cx="8.9" cy="17.4" r="1"/><circle cx="12" cy="17.4" r="1"/><circle cx="15.1" cy="17.4" r="1"/></g></svg></button>
@@ -256,6 +183,7 @@ body.sci-mode .pad-round button.o,body.sci-mode .pad-round button.e{height:clamp
     <button type="button" class="k" data-k="." aria-label="فاصلة عشرية">.</button>
     <button type="button" class="k e" data-k="=" aria-label="يساوي">=</button>
   </div>
+  </div>
 </div>
 
 <div class="sheetbg" id="sbg"><div class="sheet" id="sheet" role="dialog" aria-label="الإعدادات">
@@ -271,7 +199,7 @@ body.sci-mode .pad-round button.o,body.sci-mode .pad-round button.e{height:clamp
   <div class="f1"><label for="s_vib">اهتزاز خفيف عند الضغط</label><input id="s_vib" type="checkbox"></div>
   <div class="f1" style="border-bottom:0"><label>شركات التقسيط</label><button type="button" id="p_add" class="mini">+ أضف شركة</button></div>
   <div id="p_list"></div>
-  <div class="note">التقريب يتطبق على الضريبة والمجموع بعد ضغط زر الضريبة. العمليات العادية بتفضل بدقتها الكاملة وتتعرض بعدد الكسور المحدد.<br>نسخة المؤسسة · الإصدار 2.1.0 · الحفظ على الجهاز فقط · الحاسبة تشتغل بدون إنترنت بعد أول فتح من الموقع.</div>
+  <div class="note">التقريب يتطبق على الضريبة والمجموع بعد ضغط زر الضريبة. العمليات العادية بتفضل بدقتها الكاملة وتتعرض بعدد الكسور المحدد.<br>نسخة المؤسسة · الإصدار 2.2.0 · الحفظ على الجهاز فقط · الحاسبة تشتغل بدون إنترنت بعد أول فتح من الموقع.</div>
   <div class="act"><button id="bShare2">مشاركة الشريط</button><button id="zubtn">🔄 البحث عن تحديث</button></div>
   <div class="act"><button id="s_close" class="pri">تم</button></div>
 </div></div>
@@ -284,12 +212,7 @@ body.sci-mode .pad-round button.o,body.sci-mode .pad-round button.e{height:clamp
 </div></div>
 
 <div class="sheetbg" id="mbg"><div class="sheet" role="dialog" aria-label="قائمة الحاسبة">
-  <button class="mn" data-m="basic"><span class="ic">✚÷</span><span class="lb">أساسية</span><span class="ck" id="ck_basic">✓</span></button>
-  <button class="mn" data-m="sci"><span class="ic">√(س)</span><span class="lb">علمية</span><span class="ck" id="ck_sci"></span></button>
-  <button class="mn" data-m="notes"><span class="ic">🧮</span><span class="lb">الملاحظات الحسابية</span><span class="ck"></span></button>
-  <button class="mn sep" data-m="convert"><span class="ic">⇄</span><span class="lb">تحويل</span><span class="ck"></span></button>
-  <button class="mn" data-m="arab"><span class="ic">√٨س</span><span class="lb">حاسبة عربية</span><span class="ck" id="ck_arab">✓</span></button>
-  <button class="mn sep" data-m="settings"><span class="ic">⚙</span><span class="lb">الإعدادات</span><span class="ck"></span></button>
+  <button class="mn" data-m="settings"><span class="ic">⚙</span><span class="lb">الإعدادات</span><span class="ck"></span></button>
   <button class="mn" data-m="clear"><span class="ic">🗑</span><span class="lb">مسح السجل</span><span class="ck"></span></button>
   <button class="mn" data-m="tax"><span class="ic">٪</span><span class="lb">تغيير الضريبة</span><span class="ck"></span></button>
 </div></div>
@@ -302,19 +225,6 @@ body.sci-mode .pad-round button.o,body.sci-mode .pad-round button.e{height:clamp
     <select id="t_cur"><option value="1">ضريبة 1</option><option value="2">ضريبة 2</option></select></div>
   <div class="act"><button id="t_close" class="pri">تم</button></div>
 </div></div>
-
-<div class="full" id="notesScr">
-  <div id="nListWrap" style="display:contents">
-    <header><b>الملاحظات الحسابية</b><button id="nNew" aria-label="ملاحظة جديدة">✎ جديدة</button></header>
-    <input class="srch" id="nSearch" type="search" placeholder="بحث" dir="rtl">
-    <div class="note-list" id="nList"></div>
-    <div class="empty-state" id="nEmpty"><span class="gi">🗒</span><b>لا توجد ملاحظات</b></div>
-  </div>
-  <div class="nedit" id="nEdit">
-    <header><button id="nBack">‹ رجوع</button><b>ملاحظة</b><button id="nDel" style="color:#c66">حذف</button></header>
-    <textarea id="nText" placeholder="اكتب عملية وفي آخر السطر = عشان تطلع النتيجة"></textarea>
-  </div>
-</div>
 
 <div class="toast" id="toast"></div>
 
@@ -488,18 +398,16 @@ body.sci-mode .pad-round button.o,body.sci-mode .pad-round button.e{height:clamp
   'use strict';
   if(typeof document==='undefined') return;
   var ZC=window.ZC, $=function(i){return document.getElementById(i);};
-  ZC.ANG.to=function(x){return S&&S.deg?x*Math.PI/180:x;}; // S hoisted var; assigned below before any use
-  ZC.ANG.from=function(x){return S&&S.deg?x*180/Math.PI:x;};
   var KEY='smartacc.v1';
   var DEFAULT_PROVIDERS=[{name:'تمارا',pct:6.99,fixed:1.5},{name:'تابي',pct:6.99,fixed:1},{name:'زد باي',pct:1,fixed:1},{name:'إمكان',pct:5.99,fixed:1.5}];
   var PROVIDERS_V=2; // bump when DEFAULT_PROVIDERS gains a company: existing installs then get the new ones once
-  var S={r1:15,r2:5,dec:2,rnd:'half',sep:true,light:false,vib:false,rate:1,mode:'basic',arab:true,deg:false,second:false,providers:DEFAULT_PROVIDERS.slice(),providersV:PROVIDERS_V};
+  var S={r1:15,r2:5,dec:2,rnd:'half',sep:true,light:false,vib:false,rate:1,providers:DEFAULT_PROVIDERS.slice(),providersV:PROVIDERS_V};
   var tape=[];      // {t:'expr'|'res'|'line'|'tot', a:text, b:text}
   var shareTexts=[]; // rebuilt on each render: one shareable text per completed operation
   var expr='', fresh=false, mem=0, ans=0;
   var savedProvidersV=0; // version marker read from SAVED state, so the merge below fires once for installs from before PROVIDERS_V
   try{ var sv=JSON.parse(localStorage.getItem(KEY)||'null'); if(sv){ savedProvidersV=(sv.S&&sv.S.providersV)||0; Object.assign(S,sv.S||{}); tape=sv.tape||[]; mem=sv.mem||0; ans=sv.ans||0; } }catch(e){}
-  delete S.keypad;
+  delete S.keypad; delete S.mode; delete S.arab; delete S.deg; delete S.second;
   if(!Array.isArray(S.providers)) S.providers=DEFAULT_PROVIDERS.slice();
   if(savedProvidersV!==PROVIDERS_V){ // one-time on app update: add newly shipped companies, keep the user's edits, additions and deletions
     DEFAULT_PROVIDERS.forEach(function(d){ if(!S.providers.some(function(p){return p&&p.name===d.name;})) S.providers.push({name:d.name,pct:d.pct,fixed:d.fixed}); });
@@ -592,56 +500,11 @@ body.sci-mode .pad-round button.o,body.sci-mode .pad-round button.e{height:clamp
     if(m&&m[1]&&m[1].length>1) return s.slice(0,-m[1].length);
     return s.slice(0,-1);
   }
-  function pick(s){ var a=s.split('|'); return S.arab?a[0]:(a[1]||a[0]); }
-  function insTok(t){ if(fresh){expr='';fresh=false;} if(/[0-9.)%²³!]$/.test(expr)) expr+='×'; expr+=t; render(); }
-  function insOp(t){ fresh=false; if(!expr||/[+−×÷(√^ᴇ]$/.test(expr)) return; expr+=t; render(); }
-  var FNKEY={SIN:'جا|sin',COS:'جتا|cos',TAN:'ظا|tan',SINH:'قا|sinh',COSH:'قتا|cosh',TANH:'ظتا|tanh'};
-  var INVKEY={SIN:'جا⁻¹|sin⁻¹',COS:'جتا⁻¹|cos⁻¹',TAN:'ظا⁻¹|tan⁻¹',SINH:'قا⁻¹|sinh⁻¹',COSH:'قتا⁻¹|cosh⁻¹',TANH:'ظتا⁻¹|tanh⁻¹'};
-  function sciKey(k){
-    switch(k){
-      case '2ND': S.second=!S.second; save(); renderSciLabels(); return true;
-      case 'DEG': S.deg=!S.deg; save(); renderSciLabels(); return true;
-      case 'P2': insOp('²'); return true;
-      case 'P3': insOp('³'); return true;
-      case 'POW': insOp('^'); return true;
-      case 'EXP': insTok(S.second?pick('لوه|ln')+'(':pick('هـ^|e^')); S.second=false; renderSciLabels(); return true;
-      case 'TENX': insTok(S.second?pick('لو١٠|log')+'(':pick('١٠^|10^')); S.second=false; renderSciLabels(); return true;
-      case 'LN': if(S.second){insTok(pick('هـ^|e^'));S.second=false;renderSciLabels();} else insTok(pick('لوه|ln')+'('); return true;
-      case 'LOG': if(S.second){insTok(pick('١٠^|10^'));S.second=false;renderSciLabels();} else insTok(pick('لو١٠|log')+'('); return true;
-      case 'SQRT': insTok('√('); return true;
-      case 'CBRT': insTok('³√('); return true;
-      case 'ROOT': insOp('√'); return true;
-      case 'INV': insOp('⁻¹'); return true;
-      case 'FACT': insOp('!'); return true;
-      case 'EE': insOp('ᴇ'); return true;
-      case 'PI': insTok(pick('ط|π')); return true;
-      case 'ECONST': insTok(pick('هـ|e')); return true;
-      case 'RAND': insTok(String(ZC.clean(Math.random()))); return true;
-      case 'SIN': case 'COS': case 'TAN': case 'SINH': case 'COSH': case 'TANH':
-        insTok(pick(S.second?INVKEY[k]:FNKEY[k])+'('); S.second=false; renderSciLabels(); return true;
-    }
-    return false;
-  }
-  function renderSciLabels(){
-    var pad=$('sciPad'); if(!pad) return;
-    pad.querySelectorAll('button[data-lb]').forEach(function(b){
-      var s=(S.second&&b.getAttribute('data-lb2'))?b.getAttribute('data-lb2'):b.getAttribute('data-lb');
-      b.textContent=pick(s);
-    });
-    $('k2nd').classList.toggle('on',S.second);
-    var dg=$('kdeg');
-    if(dg) dg.textContent=S.deg?(S.arab?'درجة':'Deg'):pick(dg.getAttribute('data-lb'));
-    $('ck_basic').textContent=S.mode==='basic'?'✓':'';
-    $('ck_sci').textContent=S.mode==='sci'?'✓':'';
-    $('ck_arab').textContent=S.arab?'✓':'';
-  }
   function press(k){
     buzz();
-    if(convOpen){ convPress(k); return; }
     if(k==='QIST'){ openQist(); return; }
     // A new calculation starts when the user touches the expression keys.
-    if(!/^(M[+\-C]|2ND|DEG)$/.test(k)) qistBasis=null;
-    if(sciKey(k)) return;
+    if(!/^M[+\-C]$/.test(k)) qistBasis=null;
     var last=expr.slice(-1);
     if(/^\d$/.test(k)||k==='00'||k==='000'){
       if(fresh){ expr=''; fresh=false; last=''; }
@@ -802,9 +665,6 @@ body.sci-mode .pad-round button.o,body.sci-mode .pad-round button.e{height:clamp
   function applyAppearance(){
     document.body.classList.toggle('light',S.light);
     document.body.classList.add('round-keys');
-    document.body.classList.toggle('sci-mode',S.mode==='sci');
-    $('sciPad').hidden = S.mode!=='sci';
-    renderSciLabels();
   }
   function openSet(){
     $('s_r1').value=S.r1; $('s_r2').value=S.r2; $('s_dec').value=S.dec; $('s_rnd').value=S.rnd;
@@ -846,18 +706,14 @@ body.sci-mode .pad-round button.o,body.sci-mode .pad-round button.e{height:clamp
   $('sbg').addEventListener('click',function(e){ if(e.target===$('sbg')){applySet();closeSet();} });
   ['s_r1','s_r2','s_dec','s_rnd','s_sep','s_light','s_vib'].forEach(function(i){ $(i).addEventListener('change',applySet); });
   // popup menu (زر الحاسبة)
-  function openMenu(){ renderSciLabels(); $('mbg').classList.add('on'); }
+  function openMenu(){ $('mbg').classList.add('on'); }
   function closeMenu(){ $('mbg').classList.remove('on'); }
   $('bMenu').addEventListener('click',openMenu);
   $('mbg').addEventListener('click',function(e){ if(e.target===$('mbg')) closeMenu(); });
   document.querySelectorAll('#mbg .mn').forEach(function(b){
     b.addEventListener('click',function(){
       var m=b.getAttribute('data-m'); closeMenu();
-      if(m==='basic'||m==='sci'){ S.mode=m; save(); applyAppearance(); render(); }
-      else if(m==='notes') openNotes();
-      else if(m==='convert') openConv();
-      else if(m==='arab'){ S.arab=!S.arab; save(); renderSciLabels(); }
-      else if(m==='settings') openSet();
+      if(m==='settings') openSet();
       else if(m==='clear') clearTape();
       else if(m==='tax') openTax();
     });
@@ -868,113 +724,6 @@ body.sci-mode .pad-round button.o,body.sci-mode .pad-round button.e{height:clamp
     if(isFinite(a)&&a>=0) S.r1=a; if(isFinite(b)&&b>=0) S.r2=b; S.rate=$('t_cur').value==='2'?2:1; save(); render(); }
   $('t_close').addEventListener('click',function(){ applyTax(); $('tbg').classList.remove('on'); });
   $('tbg').addEventListener('click',function(e){ if(e.target===$('tbg')){ applyTax(); $('tbg').classList.remove('on'); } });
-  // math notes
-  var NKEY='smartacc.notes';
-  var notes=[]; try{ notes=JSON.parse(localStorage.getItem(NKEY)||'[]'); }catch(e){ notes=[]; }
-  var curNote=null;
-  function saveNotes(){ try{ localStorage.setItem(NKEY,JSON.stringify(notes.slice(0,200))); }catch(e){} }
-  function openNotes(){ $('notesScr').classList.add('on'); $('nListWrap').style.display='contents'; $('nEdit').classList.remove('on'); renderNotes(); }
-  function renderNotes(){
-    var q=($('nSearch').value||'').trim();
-    var list=notes.filter(function(n){return !q||n.text.indexOf(q)>=0;});
-    $('nEmpty').style.display=list.length?'none':'flex';
-    var h='';
-    list.forEach(function(n){
-      var first=esc((n.text.split('\n')[0]||'ملاحظة').slice(0,60)||'ملاحظة');
-      h+='<div class="note-row" data-id="'+n.id+'"><div class="t">'+first+'</div><div class="d">'+new Date(n.ts).toLocaleDateString('ar')+'</div><button class="del" data-del="'+n.id+'">✕</button></div>';
-    });
-    $('nList').innerHTML=h;
-  }
-  $('nSearch').addEventListener('input',renderNotes);
-  $('nList').addEventListener('click',function(e){
-    var del=e.target.closest('[data-del]');
-    if(del){ e.stopPropagation(); notes=notes.filter(function(n){return String(n.id)!==del.getAttribute('data-del');}); saveNotes(); renderNotes(); return; }
-    var row=e.target.closest('.note-row'); if(!row) return;
-    curNote=null; for(var i=0;i<notes.length;i++) if(String(notes[i].id)===row.getAttribute('data-id')) curNote=notes[i];
-    if(!curNote) return;
-    $('nText').value=curNote.text; $('nListWrap').style.display='none'; $('nEdit').classList.add('on');
-  });
-  $('nNew').addEventListener('click',function(){
-    curNote={id:Date.now(),text:'',ts:Date.now()}; notes.unshift(curNote); saveNotes();
-    $('nText').value=''; $('nListWrap').style.display='none'; $('nEdit').classList.add('on');
-  });
-  $('nBack').addEventListener('click',function(){ $('nEdit').classList.remove('on'); $('nListWrap').style.display='contents'; renderNotes(); });
-  $('nDel').addEventListener('click',function(){
-    if(!curNote) return; notes=notes.filter(function(n){return n.id!==curNote.id;}); curNote=null; saveNotes();
-    $('nEdit').classList.remove('on'); $('nListWrap').style.display='contents'; renderNotes();
-  });
-  $('nText').addEventListener('input',function(){
-    if(!curNote) return;
-    var ta=$('nText'), lines=ta.value.split('\n'), changed=false;
-    for(var i=0;i<lines.length;i++){
-      var m=lines[i].match(/^(.*?)=\s*$/);
-      if(m&&m[1].trim()){
-        try{ var v=ZC.evaluate(ZC.autoClose(m[1].replace(/[+−×÷(√^ᴇ]+$/,''))); if(isFinite(v)){ lines[i]=m[1]+'= '+fmtNum(v); changed=true; } }catch(e){}
-      }
-    }
-    if(changed){ var pos=ta.selectionStart||0, before=ta.value; ta.value=lines.join('\n'); try{ta.selectionStart=ta.selectionEnd=pos+(ta.value.length-before.length);}catch(e){} }
-    curNote.text=ta.value; curNote.ts=Date.now(); saveNotes();
-  });
-  // currency convert
-  var CURR=[['SAR','ريال سعودي'],['EGP','جنيه مصري'],['USD','دولار أمريكي'],['EUR','يورو'],['AED','درهم إماراتي'],['KWD','دينار كويتي'],['QAR','ريال قطري'],['BHD','دينار بحريني'],['OMR','ريال عماني'],['JOD','دينار أردني'],['GBP','جنيه إسترليني'],['TRY','ليرة تركية'],['JPY','ين ياباني'],['INR','روبية هندية'],['PKR','روبية باكستانية'],['PHP','بيزو فلبيني']];
-  var convOpen=false, cv1='0', cvU=['SAR','EUR'], cvPick=-1, cvRates=null, cvManual={};
-  try{ cvManual=JSON.parse(localStorage.getItem('smartacc.cvr')||'{}'); }catch(e){ cvManual={}; }
-  try{ var crc=JSON.parse(localStorage.getItem('smartacc.cvcache')||'null'); if(crc&&crc.rates) cvRates=crc; }catch(e){}
-  function cvName(c){ for(var i=0;i<CURR.length;i++) if(CURR[i][0]===c) return CURR[i][1]; return c; }
-  function cvRate(a,b){
-    var m=cvManual[a+'_'+b]; if(isFinite(m)&&m>0) return m;
-    if(cvRates&&cvRates.rates){ var ra=cvRates.rates[a], rb=cvRates.rates[b]; if(ra&&rb) return rb/ra; }
-    return null;
-  }
-  function cvRender(){
-    var v=parseFloat(cv1)||0, r=cvRate(cvU[0],cvU[1]);
-    $('cvVal1').textContent=fmtExpr(cv1)||'0';
-    $('cvVal2').textContent=r===null?'—':fmtNum(ZC.clean(v*r));
-    $('cvU1').textContent=cvName(cvU[0]); $('cvU2').textContent=cvName(cvU[1]);
-    var note;
-    if(r===null) note='مفيش سعر متاح دلوقتي. المس هنا لإدخال السعر يدويًا';
-    else{ var src=cvManual[cvU[0]+'_'+cvU[1]]?'سعر يدوي':'سعر تلقائي من الإنترنت'; note='1 '+cvName(cvU[0])+' ≈ '+ZC.clean(r)+' '+cvName(cvU[1])+' · '+src; }
-    $('cvNote').textContent=note;
-  }
-  function openConv(){ convOpen=true; cv1='0'; $('convScr').classList.add('on'); document.querySelector('.screen').hidden=true; cvFetch(); cvRender(); }
-  function closeConv(){ convOpen=false; $('convScr').classList.remove('on'); document.querySelector('.screen').hidden=false; }
-  $('cvClose').addEventListener('click',closeConv);
-  $('cvSwap').addEventListener('click',function(){ var t=cvU[0]; cvU[0]=cvU[1]; cvU[1]=t; cvRender(); });
-  $('cvNote').addEventListener('click',function(){
-    var cur=cvRate(cvU[0],cvU[1]);
-    var v=prompt('سعر الصرف: 1 '+cvName(cvU[0])+' = كام '+cvName(cvU[1])+'؟', cur?ZC.clean(cur):'');
-    if(v===null) return; var n=parseFloat(v);
-    if(isFinite(n)&&n>0){ cvManual[cvU[0]+'_'+cvU[1]]=n; try{localStorage.setItem('smartacc.cvr',JSON.stringify(cvManual));}catch(e){} cvRender(); }
-  });
-  [['cvU1',0],['cvU2',1]].forEach(function(pr){
-    $(pr[0]).addEventListener('click',function(){ cvPick=pr[1]; $('cvSearch').hidden=false; $('cvList').hidden=false; $('cvSearch').value=''; cvList(); });
-  });
-  $('cvSearch').addEventListener('input',cvList);
-  function cvList(){
-    var q=($('cvSearch').value||'').trim(), h='';
-    CURR.forEach(function(c){ if(q&&c[1].indexOf(q)<0&&c[0].indexOf(q.toUpperCase())<0) return;
-      h+='<div class="note-row" data-c="'+c[0]+'"><div class="t">'+c[1]+'</div><div class="d">'+c[0]+'</div></div>'; });
-    $('cvList').innerHTML=h;
-  }
-  $('cvList').addEventListener('click',function(e){
-    var row=e.target.closest('[data-c]'); if(!row||cvPick<0) return;
-    cvU[cvPick]=row.getAttribute('data-c'); cvPick=-1; $('cvList').hidden=true; $('cvSearch').hidden=true; cvRender();
-  });
-  function cvFetch(){
-    if(!/^https?:$/.test(location.protocol)) return;
-    if(cvRates&&Date.now()-cvRates.ts<12*3600*1000){ cvRender(); return; }
-    fetch('https://open.er-api.com/v6/latest/SAR').then(function(r){return r.json();}).then(function(j){
-      if(j&&j.rates){ cvRates={ts:Date.now(),rates:j.rates}; try{localStorage.setItem('smartacc.cvcache',JSON.stringify(cvRates));}catch(e){} cvRender(); }
-    }).catch(function(){ cvRender(); });
-  }
-  function convPress(k){
-    if(/^\d$/.test(k)||k==='00'||k==='000'){ if(cv1==='0') cv1=''; var m=cv1.replace('.',''); var room=15-m.length; if(room<=0) return; cv1=(cv1+k.slice(0,room))||'0'; }
-    else if(k==='.'){ if(cv1.indexOf('.')<0) cv1+='.'; }
-    else if(k==='BS'){ cv1=cv1.slice(0,-1)||'0'; }
-    else if(k==='C'){ cv1='0'; }
-    else return;
-    cvRender();
-  }
   // keyboard support (desktop)
   document.addEventListener('keydown',function(e){
     if($('qbg').classList.contains('on')){
@@ -1007,7 +756,7 @@ body.sci-mode .pad-round button.o,body.sci-mode .pad-round button.e{height:clamp
 <!-- ZU-UPDATE v1 BEGIN (معيار التحديث: لا تحذف) -->
 <script>
 (function(){
-// Release: single rounded theme, header removed, calculator-menu button (basic/scientific/notes/convert/arabic toggle/settings/clear/tax) on top of shorter keys (the updater fingerprints inline scripts).
+// Release 2.2.0: organization build - fixed standard calculator, restored MC/MR/M-/M+/Ans/( ) top row, menu keeps settings/clear/tax only (the updater fingerprints inline scripts).
 var reg=null, applying=false;
 function txt(d){var o=[],l=d.querySelectorAll('script:not([src])');for(var i=0;i<l.length;i++)o.push(l[i].textContent);return o.join('\u0001')}
 function hash(s){var h=5381,i=s.length;while(i)h=(h*33)^s.charCodeAt(--i);return(h>>>0).toString(36)+'.'+s.length}
