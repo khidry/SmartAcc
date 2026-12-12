@@ -1,6 +1,6 @@
 'use strict';
 // Bump RELEASE whenever publishing new app files. Cache names include the app's scope.
-const RELEASE = '4';
+const RELEASE = '8';
 const SCOPE = new URL(self.registration.scope);
 const PREFIX = `smartacc-app:${SCOPE.pathname}:`;
 const CACHE = PREFIX + RELEASE;

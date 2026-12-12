@@ -76,7 +76,8 @@ button.rate small{display:block;font-size:11px;opacity:.7}
 .pad [hidden]{display:none}
 .pad-round{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;justify-items:center;align-items:center;width:100%}
 .pad-round button.k{width:100%;height:auto;min-width:0;aspect-ratio:1/0.9;display:grid;place-items:center;align-content:center;padding:0;line-height:1;border-radius:13px;background:#353638;color:#fff;font-size:clamp(23px,4.1dvh,34px);box-shadow:inset 0 0 0 1px #ffffff12}
-.pad-round button.o,.pad-round button.e{background:#ff9f0a;color:#fff;font-size:clamp(26px,4.6dvh,38px)}
+.pad-round button.o{background:#df8c10;color:#fff;font-size:clamp(26px,4.6dvh,38px)}
+.pad-round button.e{background:#3a74b5;color:#fff;font-size:clamp(26px,4.6dvh,38px)}
 .pad-round button.f{background:#626265}
 .pad-round button.f[data-k="BS"]{background:#9c3647;color:#fff}
 .pad-round button.f[data-k="C"]{background:#872c3f}
@@ -199,7 +200,7 @@ button.rate small{display:block;font-size:11px;opacity:.7}
   <div class="f1"><label for="s_vib">اهتزاز خفيف عند الضغط</label><input id="s_vib" type="checkbox"></div>
   <div class="f1" style="border-bottom:0"><label>شركات التقسيط</label><button type="button" id="p_add" class="mini">+ أضف شركة</button></div>
   <div id="p_list"></div>
-  <div class="note">التقريب يتطبق على الضريبة والمجموع بعد ضغط زر الضريبة. العمليات العادية بتفضل بدقتها الكاملة وتتعرض بعدد الكسور المحدد.<br>نسخة المؤسسة · الإصدار 2.2.0 · الحفظ على الجهاز فقط · الحاسبة تشتغل بدون إنترنت بعد أول فتح من الموقع.</div>
+  <div class="note">التقريب يتطبق على الضريبة والمجموع بعد ضغط زر الضريبة. العمليات العادية بتفضل بدقتها الكاملة وتتعرض بعدد الكسور المحدد.<br>نسخة المؤسسة · الإصدار 2.2.4 · الحفظ على الجهاز فقط · الحاسبة تشتغل بدون إنترنت بعد أول فتح من الموقع.</div>
   <div class="act"><button id="bShare2">مشاركة الشريط</button><button id="zubtn">🔄 البحث عن تحديث</button></div>
   <div class="act"><button id="s_close" class="pri">تم</button></div>
 </div></div>
@@ -756,7 +757,7 @@ button.rate small{display:block;font-size:11px;opacity:.7}
 <!-- ZU-UPDATE v1 BEGIN (معيار التحديث: لا تحذف) -->
 <script>
 (function(){
-// Release 2.2.0: organization build - fixed standard calculator, restored MC/MR/M-/M+/Ans/( ) top row, menu keeps settings/clear/tax only (the updater fingerprints inline scripts).
+// Release 2.2.4: equals key blue (calm tone). 2.2.3: operator orange also muted. 2.2.2: equals green muted toward tax-plus tone (eye comfort). 2.2.1: equals key green with operator weight. 2.2.0: organization build - fixed standard calculator, restored MC/MR/M-/M+/Ans/( ) top row, menu keeps settings/clear/tax only (the updater fingerprints inline scripts).
 var reg=null, applying=false;
 function txt(d){var o=[],l=d.querySelectorAll('script:not([src])');for(var i=0;i<l.length;i++)o.push(l[i].textContent);return o.join('\u0001')}
 function hash(s){var h=5381,i=s.length;while(i)h=(h*33)^s.charCodeAt(--i);return(h>>>0).toString(36)+'.'+s.length}
