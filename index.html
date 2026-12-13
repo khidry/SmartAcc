@@ -145,7 +145,7 @@ body.light .pad-round button.side:not(.t){background:#2a2b2f;color:#ddd}
 
 <div class="pad">
   <div class="pad-col">
-  <div class="row r7">
+  <div class="row r7" id="shortcutRow" hidden>
     <button type="button" class="k s" data-k="MC" aria-label="مسح الذاكرة">MC</button>
     <button type="button" class="k s" data-k="MR" aria-label="استرجاع الذاكرة">MR</button>
     <button type="button" class="k s" data-k="M-" aria-label="طرح من الذاكرة">M−</button>
@@ -201,7 +201,7 @@ body.light .pad-round button.side:not(.t){background:#2a2b2f;color:#ddd}
   <div class="f1"><label for="s_vib">اهتزاز خفيف عند الضغط</label><input id="s_vib" type="checkbox"></div>
   <div class="f1" style="border-bottom:0"><label>شركات التقسيط</label><button type="button" id="p_add" class="mini">+ أضف شركة</button></div>
   <div id="p_list"></div>
-  <div class="note">التقريب يتطبق على الضريبة والمجموع بعد ضغط زر الضريبة. العمليات العادية بتفضل بدقتها الكاملة وتتعرض بعدد الكسور المحدد.<br>نسخة المؤسسة · الإصدار 2.2.5 · الحفظ على الجهاز فقط · الحاسبة تشتغل بدون إنترنت بعد أول فتح من الموقع.</div>
+  <div class="note">التقريب يتطبق على الضريبة والمجموع بعد ضغط زر الضريبة. العمليات العادية بتفضل بدقتها الكاملة وتتعرض بعدد الكسور المحدد.<br>نسخة المؤسسة · الإصدار 2.2.8 · الحفظ على الجهاز فقط · الحاسبة تشتغل بدون إنترنت بعد أول فتح من الموقع.</div>
   <div class="act"><button id="bShare2">مشاركة الشريط</button><button id="zubtn">🔄 البحث عن تحديث</button></div>
   <div class="act"><button id="s_close" class="pri">تم</button></div>
 </div></div>
@@ -217,6 +217,7 @@ body.light .pad-round button.side:not(.t){background:#2a2b2f;color:#ddd}
   <button class="mn" data-m="settings"><span class="ic">⚙</span><span class="lb">الإعدادات</span><span class="ck"></span></button>
   <button class="mn" data-m="clear"><span class="ic">🗑</span><span class="lb">مسح السجل</span><span class="ck"></span></button>
   <button class="mn" data-m="tax"><span class="ic">٪</span><span class="lb">تغيير الضريبة</span><span class="ck"></span></button>
+  <button class="mn" data-m="shortcuts" id="m_shortcuts"><span class="ic">▦</span><span class="lb">إظهار صف الذاكرة والأقواس</span><span class="ck" id="ck_shortcuts"></span></button>
 </div></div>
 
 <div class="sheetbg" id="tbg"><div class="sheet" role="dialog" aria-label="تغيير الضريبة">
@@ -403,7 +404,7 @@ body.light .pad-round button.side:not(.t){background:#2a2b2f;color:#ddd}
   var KEY='smartacc.v1';
   var DEFAULT_PROVIDERS=[{name:'تمارا',pct:6.99,fixed:1.5},{name:'تابي',pct:6.99,fixed:1},{name:'زد باي',pct:1,fixed:1},{name:'إمكان',pct:5.99,fixed:1.5}];
   var PROVIDERS_V=2; // bump when DEFAULT_PROVIDERS gains a company: existing installs then get the new ones once
-  var S={r1:15,r2:5,dec:2,rnd:'half',sep:true,light:false,vib:false,rate:1,providers:DEFAULT_PROVIDERS.slice(),providersV:PROVIDERS_V};
+  var S={r1:15,r2:5,dec:2,rnd:'half',sep:true,light:false,vib:false,showShortcuts:false,rate:1,providers:DEFAULT_PROVIDERS.slice(),providersV:PROVIDERS_V};
   var tape=[];      // {t:'expr'|'res'|'line'|'tot', a:text, b:text}
   var shareTexts=[]; // rebuilt on each render: one shareable text per completed operation
   var expr='', fresh=false, mem=0, ans=0;
@@ -667,6 +668,7 @@ body.light .pad-round button.side:not(.t){background:#2a2b2f;color:#ddd}
   function applyAppearance(){
     document.body.classList.toggle('light',S.light);
     document.body.classList.add('round-keys');
+    $('shortcutRow').hidden=S.showShortcuts!==true;
   }
   function openSet(){
     $('s_r1').value=S.r1; $('s_r2').value=S.r2; $('s_dec').value=S.dec; $('s_rnd').value=S.rnd;
@@ -708,13 +710,16 @@ body.light .pad-round button.side:not(.t){background:#2a2b2f;color:#ddd}
   $('sbg').addEventListener('click',function(e){ if(e.target===$('sbg')){applySet();closeSet();} });
   ['s_r1','s_r2','s_dec','s_rnd','s_sep','s_light','s_vib'].forEach(function(i){ $(i).addEventListener('change',applySet); });
   // popup menu (زر الحاسبة)
-  function openMenu(){ $('mbg').classList.add('on'); }
+  function renderMenuCk(){ $('ck_shortcuts').textContent = S.showShortcuts===true ? '✓' : ''; }
+  function openMenu(){ renderMenuCk(); $('mbg').classList.add('on'); }
   function closeMenu(){ $('mbg').classList.remove('on'); }
   $('bMenu').addEventListener('click',openMenu);
   $('mbg').addEventListener('click',function(e){ if(e.target===$('mbg')) closeMenu(); });
   document.querySelectorAll('#mbg .mn').forEach(function(b){
     b.addEventListener('click',function(){
-      var m=b.getAttribute('data-m'); closeMenu();
+      var m=b.getAttribute('data-m');
+      if(m==='shortcuts'){ S.showShortcuts=!S.showShortcuts; applyAppearance(); save(); renderMenuCk(); return; }
+      closeMenu();
       if(m==='settings') openSet();
       else if(m==='clear') clearTape();
       else if(m==='tax') openTax();
